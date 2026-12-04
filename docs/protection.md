@@ -6,7 +6,7 @@ For each subset `I` of at most four marks we assume a layout whose crossings
 inside `W ∪ I` have both endpoints in `W`. The conclusion makes the same
 assertion with all of `J`. The layouts for different tests may be unrelated.
 
-This proves Lemma 1 of the mathematical argument by an alternative route.
+Lean proves [Lemma 2.2 of the manuscript](../paper/main.pdf) by an alternative route.
 Both the single-component step and the simultaneous step are obtained by
 gluing orders on the rooted hierarchy of marked labels. This avoids any
 assumption that marks are absent from nonplanar quartets.

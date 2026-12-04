@@ -1,6 +1,6 @@
 # Exchange by traces of clades
 
-This is an alternative proof of Lemma 2 for the inputs needed in the four-leaf theorem. It replaces minimization along paths by an exchange that preserves the integer sum of crossing indicators, pair by pair.
+This guide follows the clade argument in [Lemma 4.1 of the manuscript](../paper/main.pdf). The two input layouts must each protect all marks surviving their respective deletion. The exchange preserves the sum of crossing indicators for each pair as an integer.
 
 ## Coordinates
 
@@ -32,6 +32,6 @@ Write $g$ for the second input coefficients. Construct coefficients $c$ for the 
 * If neither is uniform, set coefficients to zero there. If one tree lacks lifts, step 3 shows no old pair changes. Otherwise the geometric condition in [InteractionSpec](../lean/FourLeaf/InteractionSpec.lean) says that $y$ is inside all lifts of one tree and outside all lifts of the other, and the same holds for $z$. Also each old label has constant membership on at least one side. The trace has at least two marks. By steps 1 and 2 for $y$, the total coefficient of $f$ vanishes on each side separately. The singleton sum for each old leaf vanishes first on its constant side and then on the other by step 2. Nestedness gives zero on every pair separately on each side. For $g$ use $z$.
 * For the empty trace, a mark between $y,z$ places the retained contents of each such clade entirely to one side of it in the reference order. Take $f$ on the side of $y$ and $g$ on the other.
 
-Every trace now preserves protection, and each old pair receives a contribution from one input. Step 3 shows that the **total** change on each old pair agrees with one input. This proves FourLeaf.Interaction.exchange_coefficients. The complementary coefficients $f+g-c$ on the double deletion give the other input change on every old pair. Both vectors give actual layouts. Protected pairs vanish wherever retained. Therefore the integer sum of the two crossing indicators is conserved for every pair. Multiplying by weights and summing yields the cost comparison.
+Every trace now preserves protection, and each old pair receives a contribution from one input. Step 3 shows that the **total** change on each old pair agrees with one input. This proves `FourLeaf.Interaction.exchange_coefficients`. The complementary coefficients $f+g-c$ on the double deletion give the other input change on every old pair. Both vectors give actual layouts. Protected pairs vanish wherever retained. Therefore the integer sum of the two crossing indicators is conserved for every pair. Multiplying by weights and summing yields the cost comparison.
 
 [ProjectionGeometry](../lean/FourLeaf/ProjectionGeometry.lean) supplies the geometric condition for the chosen pair. [ExchangeBridge](../lean/FourLeaf/ExchangeBridge.lean) connects the coefficient statement to layouts. No unrestricted claim for an arbitrary nonadjacent pair follows.

@@ -1,6 +1,6 @@
 # Choosing two deletions
 
-The Lean proof of Lemma 3 uses clades before pruning. It works directly with the sets of possible lifts of a reduced clade. This avoids constructing an embedded polygon, completing partial triangulations, or assigning coordinates to attachment points.
+The Lean proof of [Lemma 3.1 in the manuscript](../paper/main.pdf) uses clades before pruning. It works directly with the sets of possible lifts of a reduced clade. This avoids constructing an embedded polygon, completing partial triangulations, or assigning coordinates to attachment points.
 
 ## The finite implication
 

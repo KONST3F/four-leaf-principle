@@ -1,43 +1,51 @@
-# The Four-Leaf Principle for Tanglegrams
+# Proof of the four-leaf principle
 
-The specification is [Spec.lean](../lean/FourLeaf/Spec.lean). The mathematical reference is the local research note *Четыре листа на единицу порога* (PROOF.md). The proof obligations below are independent of the number of old optimal layouts.
+The [manuscript](../paper/main.pdf) proves that whenever adding labels strictly raises the minimum crossing cost, at most four of those labels already raise it. Weights may be nonnegative reals. Every pair involving an added label in the restriction must have strictly positive weight.
 
-| Step | Mathematical statement | Lean interface | Responsibility |
-|---|---|---|---|
-| Model | Restrict both trees, suppress unary vertices, retain inherited pair weights | price_eq_of_prune, unit_price | Integration |
-| Minimality | Every proper deletion admits a cheap layout protecting the remaining additions | protects_of_cost_le, principle_of_geometry | Integration |
-| Lemma 1 | If every set of at most four additions is protectable with all old labels retained, so is the full set | ProtectionLocality | Protection |
-| Lemma 3 | Five ordered marks yield a separated pair in the protected reference | PairSelection, GoodPair | Projection |
-| Lemma 2 | Exchange layouts on single deletions to obtain layouts on the full and double deletion with the same total pair multiplicities | PairInteraction, PerPairExchange | Interaction and projection |
-| Assembly | The double deletion already pays the old minimum. The full layout cannot pay more | FourLeafPrinciple | Integration |
-| Ordinary thresholds | Derive every HasFourLeafExtension, linear witnesses and exact maximum using the original RCritical | ExactMaximum | Integration |
-| Fixed free pairs | Start with all endpoints. Integer prices increase by at least one. Combine the ladder with independent quartets | ExactMaximumWithHoles | Integration and construction |
+The [specification](../lean/FourLeaf/Spec.lean) gives the precise hypotheses. The [paper-to-Lean correspondence](../paper/LEAN-CORRESPONDENCE.md) follows the numbering in the manuscript. The [declaration map](../docs/theorems.md) links to the proof modules.
 
-## Proof obligations
+## Why four labels suffice
 
-The exchange route proves pairwise conservation under the stronger input hypotheses available in the minimality argument. Both inputs protect all surviving additions. The output needs only valid layouts and equality of paired crossing counts coordinate by coordinate. The exchange has now been proved on precisely these inputs. Selection works on traces of actual clades. Noncrossing on six boundary points suffices even for incomplete families. No external solver is part of the logical assumptions.
+Fix the retained set `W` and take a smallest set `K` of additions that raises its optimum `q`. Suppose `K` has at least five labels.
 
-A layout always belongs to the full tree pair. Restriction filters its two frontiers. Critical.pruned_layouts proves that every genuinely pruned layout arises in this manner. Critical.pruned_crossings identifies the resulting pair set. The empty restriction uses zero cost directly. Weights are functions on finite sets, read only on unordered pairs. The strict positivity condition applies exactly to new pairs in the union.
+| Step in the manuscript | Argument | Lean declaration |
+|---|---|---|
+| Minimality in Theorem 1.1 | Keeping all of `W` and any proper subset of `K` gives optimum `q`. A layout attaining it has no crossing involving a retained addition, by strict positivity. We call these additions protected. | [protects_of_cost_le](../lean/FourLeaf/Weights.lean) and [principle_of_geometry](../lean/FourLeaf/Reduction.lean) |
+| Lemma 2.2, protection | Every test on at most four additions succeeds. By locality, a single reference layout protects all of `K`. Its cost may exceed `q`. | [protection_local](../lean/FourLeaf/Protection.lean) |
+| Lemma 3.1, selection | Five ordered marks in the reference give two marks whose deletions satisfy the separation conditions for exchange. | [exists_goodPair](../lean/FourLeaf/Projection.lean) and [Interaction.separated_of_goodPair](../lean/FourLeaf/ProjectionGeometry.lean) |
+| Lemma 4.1, exchange | Take an optimum on each of the two single deletions. Exchange gives layouts on the full set and the double deletion, preserving the total crossing multiplicity of each pair. | [Interaction.pairInteraction](../lean/FourLeaf/ExchangeBridge.lean) |
+| Conclusion of Theorem 1.1 | The two outputs cost `2q` in total. The double deletion retains `W` and costs at least `q`. The full layout costs at most `q`, contradicting the choice of `K`. | [fourLeafPrinciple](../lean/FourLeaf.lean) |
 
-All rows have been discharged in the public proof chain. See [progress](../docs/progress.md) for build status. Definitions of propositions and implications with open premises do not count as proofs of the public goals.
+The layouts on restrictions can be represented by full layouts with only surviving pairs charged. The equalities `Critical.pruned_layouts` and `Critical.pruned_crossings` in [CriticalBound](../lean/Critical/CriticalBound.lean) justify this representation. The empty restriction costs zero.
 
-## Dependency graph
+## From growth to the exact maxima
+
+For a positive integer threshold `r`, each strict increase at unit cost gains at least one. Starting with the empty set therefore gives a witness on at most `4r` labels. Independent nonplanar quartets attain the bound.
+
+With at most `t` fixed free pairs, start with all their endpoints. There are at most `2t` such labels. Every later addition has positive weight on its new pairs. The same argument gives at most `4r + 2t` labels, even for nonnegative integer weights positive outside the list. A [ladder](../docs/ladder.md) and independent quartets attain this size with unit weights outside the free list.
+
+## Main proof dependencies
+
+The diagram groups the main implications by conclusion and omits intermediate arguments. Names are relative to `FourLeaf` unless they begin with `Critical`. The [public declarations](../lean/FourLeaf.lean) give the full statements.
 
 ```text
-original trees, layouts, pruning, Critical.RCritical
-    ├── Spec → Weights → Reduction → principle_of_geometry
-    ├── ProtectionTrace + ProtectionRealize + ProtectionPair
-    │       + ProtectionCollect + ProtectionPanels + ProtectionGroups → protection_local
-    ├── Hexagon → Projection → ProjectionGeometry → separated_of_goodPair
-    └── CladeBridge + InteractionExchange + separation → ExchangeBridge → pairInteraction
+principle_of_geometry + exists_goodPair + Interaction.pairInteraction
+    → Interaction.principle_of_protection
+Interaction.principle_of_protection + protection_local
+    → fourLeafPrinciple
 
-principle_of_geometry + protection_local + exists_goodPair + pairInteraction
-    → fourLeafPrinciple → weighted_extension
-                        → hasFourLeafExtension → linear_witness → pruned_witness
-                        → exactMaximum (also uses Critical.exists_rCritical_four_mul)
-                        → integer_witness → integer_critical_bound
-LadderBase + Join + Blocks → exists_withHoles
-integer upper bound + ladder and blocks → exactMaximumWithHoles
+fourLeafPrinciple
+    ├── weighted_extension
+    ├── extensions_of_principle → hasFourLeafExtension → linear_witness → pruned_witness
+    ├── exactMaximum_of_principle → exactMaximum
+    ├── integral_witness → integer_witness
+    └── integral_critical_bound → integer_critical_bound
+
+exists_ladder + blocks_of_ladder → exists_withHoles
+fourLeafPrinciple + exists_ladder
+    → exactHoles_of_principle_ladder → exactMaximumWithHoles
 ```
 
-The graph highlights mathematical dependencies. The exact module imports are in the sources. The seven-label regression is a separate branch imported only by Verify. The public statements with explicit binders are in [FourLeaf](../lean/FourLeaf.lean) and [Verify](../lean/Verify.lean). See the [declaration map](../docs/theorems.md) for the role of each result.
+The ordinary maximum uses the earlier lower bound `Critical.exists_rCritical_four_mul`. The free-pair maximum combines `holes_upper` with `blocks_of_ladder` in [Blocks](../lean/FourLeaf/Blocks.lean). The [seven-label example](../lean/FourLeaf/Seven.lean) explains why the selection step matters. It is checked separately in [Verify](../lean/Verify.lean).
+
+See the [verification instructions](../docs/verification.md) and the [record of checks](../docs/progress.md).

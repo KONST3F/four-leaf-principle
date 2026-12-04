@@ -17,7 +17,7 @@ Every orientation extends an old one with four independent bits. Write f and g f
 
 [LadderSignal.lean](../lean/FourLeaf/LadderSignal.lean) imposes agreement on all paid pairs except the terminal pair. This is attainable, and it forces a bit s on the terminal pair. For each label other than b, ignoring pairs touching that label allows the opposite terminal bit.
 
-At the next stage, agreement on bc and bd forces f to differ from q and g to equal p. Thus the forced terminal bit toggles. Choosing i = f and h = g realizes the extension and propagates every old repair. For b and c, choose f = q instead. The sole additional nonterminal violation is then bc, which disappears with either deletion. No repair at d is required by the invariant.
+At the next stage, agreement on bc and bd forces f to differ from q and g to equal p. Thus the forced terminal bit toggles. Choosing i = f and h = g realizes the extension and propagates every old repair. For a repair at b or c, extend the original witness with f = i = q and g = h = p. The sole additional nonterminal violation is then bc, which disappears with either deletion. No repair at d is required by the invariant.
 
 [LadderSeed.lean](../lean/FourLeaf/LadderSeed.lean) verifies both possible initial signs on four labels by kernel computation. The initial left tree is (((0,3),1),2). The right tree is (((2,0),1),3) for sign one and (((1,2),0),3) for sign zero.
 

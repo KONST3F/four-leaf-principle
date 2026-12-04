@@ -8,7 +8,7 @@ The project uses Lean 4.35.0. The [specification](../lean/FourLeaf/Spec.lean) wa
 2. Kernel-checked selection was reduced to a noncrossing implication on six positions. The actual clade geometry discharges the separation condition. Coefficient exchange and both directions of the layout bridge then discharged the entire interaction hypothesis.
 3. Independent-block addition and the signed ladder induction gave attainment at every threshold and hole budget. The threshold induction handles arbitrary natural costs outside the free list.
 4. The final missing hypothesis was locality of protection. The two stages of hierarchy gluing, frame realization, pairwise compatibility and assembly into real orientations supply it for every input.
-5. The public declarations now have no outstanding geometric or computational assumptions. The [statement review](statement-review.md) checks their interpretation. The [proof map](theorems.md) distinguishes the formal route from the original arguments.
+5. The public declarations now have no outstanding geometric or computational assumptions. The [statement review](statement-review.md) checks their interpretation. The [proof map](theorems.md) links the manuscript to the corresponding formal arguments.
 
 ## Execution
 
@@ -20,4 +20,4 @@ The final check ran the bundled `leanchecker --fresh -v Verify` under Lake. It s
 
 The run used the local Lean 4.35.0 toolchain and cached dependency binaries. The offline source check covered 10,268 files in nine dependencies. Both earlier manifests have the same dependency entries. Rebuilding the dependency toolchain itself and testing a network installation were outside this run.
 
-Lean Comparator was unavailable locally. The alternative checks use the retained specification digest, explicit expanded statements in Verify, hashes of the original model modules, an independent internal semantic reading and the built-in Lean kernel. They do not provide the independent two-environment comparison performed by that tool. The original projects and their release artifacts are unchanged.
+Lean Comparator was unavailable locally. The alternative checks use the retained specification digest, explicit expanded statements in Verify, hashes of the original model modules, an internal review of the mathematical meaning of the statements and the built-in Lean kernel. They do not provide the independent two-environment comparison performed by that tool. The original projects and their release artifacts are unchanged.

@@ -22,7 +22,11 @@ The result gives the sharp maximum size in the forbidden induced characterizatio
 
 ## Proof and verification
 
-Suppose a smallest raising addition $K$ has at least five labels, and let $q=c_w(W)$. Every single deletion from $K$ admits a layout of cost $q$ that protects the retained marks. Locality gives a reference layout protecting all of $K$. Its cost may exceed $q$. Noncrossing chords on six boundary points select two deletions. An exchange combines their cost-$q$ layouts into a full layout and a double-deletion layout, preserving their total cost $2q$. The double deletion still contains $W$, so it costs at least $q$. This contradicts strict growth on $W\cup K$. Independent quartets attain $4r$, and a ladder with $t$ free comparisons supplies the additional $2t$ leaves.
+Let $K$ be a smallest subset of the proposed additions that raises the optimum above $q=c_w(W)$. Suppose $K$ has at least five labels. Deleting any one of them gives a layout of cost $q$ that protects all remaining additions from crossings. Locality gives a reference layout protecting all of $K$. Its cost may exceed $q$.
+
+Noncrossing chords on six boundary points select two deletions. We exchange the two optimal layouts, each of cost $q$, to obtain a full layout and a layout on the double deletion. Their total cost is still $2q$. The double deletion retains $W$ and costs at least $q$, so the full layout costs at most $q$. This contradicts strict growth on $W\cup K$.
+
+Independent quartets attain $4r$. With $t$ fixed free comparisons, replacing one quartet by a ladder gives the additional $2t$ leaves.
 
 - [Weighted model and public statements](lean/FourLeaf/Spec.lean)
 - [Proof dependency map](blueprint/README.md)
