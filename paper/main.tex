@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{lmodern}
+\usepackage[hmargin=25mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{microtype}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{needspace}
+\usepackage[hidelinks,pdfusetitle=false]{hyperref}
+\hypersetup{
+  pdftitle={The Four-Leaf Principle for Tanglegrams and Exact Bounds on Crossing-Critical Obstructions},
+  pdfauthor={},
+  pdfsubject={Binary tanglegrams and induced crossing-critical obstructions}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\crt}{crt}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\toprule}{\hline}
+\newcommand{\midrule}{\hline}
+\newcommand{\bottomrule}{\hline}
+\newcommand{\papertitle}{The Four-Leaf Principle for Tanglegrams and Exact Bounds on Crossing-Critical Obstructions}
+\definecolor{accent}{HTML}{854A37}
+\tikzset{tree edge/.style={line width=.65pt}, emphasis/.style={accent,line width=1.2pt},
+  endpoint/.style={circle,fill=black,inner sep=1.5pt}}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{1pt}
+\linespread{1.06}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries The Four-Leaf Principle for Tanglegrams\\[.16em]
+  and Exact Bounds on Crossing-Critical Obstructions\par}
+\end{center}
+\begin{abstract}
+Let \(W\) be a set of retained leaves of a binary tanglegram and \(J\)
+a disjoint set of additional leaves. If the minimum crossing cost rises
+when all of \(J\) is added, it already rises when at most four leaves of \(J\)
+are added. This holds for nonnegative real weights provided that every
+pair incident with an additional leaf has positive weight. We prove it by
+combining local protection of marked leaves, a selection lemma on six
+boundary points and an exchange of two layouts expressed over
+\(\F\). It follows that the largest size of an induced obstruction
+at crossing threshold \(r\) is exactly \(4r\). With at most \(t\) fixed
+free comparisons the maximum is \(4r+2t\). Independent nonplanar
+quartets and a ladder construction attain the bounds. Lean~4 verifies
+the main theorems, including attainment.
+\end{abstract}
+
+\input{sections/setting}
+\input{sections/protection}
+\input{sections/selection}
+\input{sections/exchange}
+\input{sections/sharpness}
+\input{sections/verification}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

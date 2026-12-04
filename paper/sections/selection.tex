@@ -1,0 +1,104 @@
+\section{Selecting two deletions}\label{sec:selection}
+
+Fix a reference layout protecting \(J\), where \(|J|\ge5\).
+For \(y<z\) in its order of \(J\), put \(D=J\setminus\{y,z\}\).
+For a subset \(B\subseteq D\) call a clade with \(C\cap D=B\)
+a \emph{lift} of \(B\). Membership of a label is \emph{uniform} in
+a family of lifts when it belongs to all or to none. A label
+\emph{straddles} two nonempty lift families when it belongs to
+every lift on one side and to no lift on the other.
+
+\begin{lemma}[Separated deletions]\label{lem:select}
+There are \(y,z\in J\) with an intervening mark in the reference
+order and the following property. For every nonempty \(B\subseteq D\)
+with lifts on both sides, either one of \(y,z\) is uniform across their
+union or both straddle the two families. In the straddling case every
+old label is uniform in at least one of the families.
+\end{lemma}
+
+\begin{proof}
+We first choose \(y,z\) so the required alternatives for \(y,z\)
+hold for \(B_0=\{b\in J:y<b<z\}\), where inequalities refer to the
+reference order. Take five consecutive marks and number them
+\(0,\dots,4\). The trace of a clade on these marks is a consecutive
+interval. For a trace \(\{a,\ldots,b-1\}\), draw the chord \(ab\) on
+six cyclically ordered vertices \(0,\ldots,5\). Laminarity excludes
+crossing chords within one tree. The five sides \(i(i+1)\) represent
+the five marks. If candidate sides \(i(i+1),j(j+1)\) are nonadjacent,
+every lift of their intervening marks is represented by a connector
+joining an endpoint of one candidate side to an endpoint of the other.
+Indeed the trace contains exactly the intervening sample marks, with
+each of the two ends optionally included. Choosing a particular
+endpoint encodes that candidate's membership bit. Every actual lift
+is recorded even if a recorded connector has further clades with
+different traces on the larger set.
+
+It suffices that one tree has no connector for this candidate pair,
+that one endpoint is unused by either family, or that each family has just one connector
+and the two use opposite endpoints at both selected sides.
+These properties pass to subfamilies. Complete the chord sets to
+triangulations independently. Any partial noncrossing chord family
+can be completed by adding diagonals within its regions until each
+region is a triangle. This gives a finite calculation in a hexagon.
+
+\begin{figure}[tbp]
+\centering
+\input{figures/hexagon}
+\caption{The two alternating central triangles. With candidate sides
+\(01\) and \(34\) (thick boundary sides), the only connectors are
+\(13\) and \(04\), shown as thick diagonals. Both endpoint choices
+differ.}\label{fig:hexagon}
+\end{figure}
+
+Of the 14 triangulations, six have a connector for each of the
+six candidate pairs. To verify the count, take three of the nine
+diagonals, rejecting triples containing interleaving endpoints,
+and retain a triple if it or the boundary sides meet each connector
+set \(\{ij,i(j+1),(i+1)j,(i+1)(j+1)\}\) for
+\((i,j)\in\{(0,2),(0,3),(0,4),(1,3),(1,4),(2,4)\}\).
+The second column lists the surviving triples. The last column
+lists which other rows can cover all four endpoints with that
+row on every candidate pair, by the same six tests.
+\[
+\begin{array}{c|c|c}
+ &\text{Diagonals}&\text{Compatible row for end coverage}\\ \hline
+ A&13,\ 15,\ 35&F\\
+ B&14,\ 15,\ 24&\text{none}\\
+ C&13,\ 14,\ 15&\text{none}\\
+ D&04,\ 14,\ 24&\text{none}\\
+ E&04,\ 13,\ 14&\text{none}\\
+ F&02,\ 04,\ 24&A
+\end{array}
+\]
+If a triangulation fails the first test, it has no connector for some
+candidate pair. If both pass the first test but fail the end coverage
+test, a candidate pair has an unused endpoint. Otherwise the two
+rows are \(A,F\) in some order. Use sides \(01,34\) as in
+Figure~\ref{fig:hexagon}.
+This proves the claim for \(B_0\). The same interval representation
+works with five increasing marks without requiring all intermediate
+marks to be sampled, but consecutive samples suffice here.
+The use of two planar tree layouts as a pair of triangulations is also
+the basis of the bijection studied in \cite{BlackEtAl}. Our condition
+concerns which connectors survive a pair of deletions.
+
+We next show that only \(B_0\) can have nonempty lifts with both
+selected labels nonuniform on the union. The reference orders
+agree on marks, so the trace of any clade on \(J\) is an interval
+in their common order. Let \(d\) lie strictly between \(y,z\).
+If \(B\) contains a mark before \(y\), a lift containing \(z\)
+must contain \(d\), hence \(d\in B\). Every lift would then contain \(y\).
+The symmetric argument rules out marks in \(B\) after \(z\).
+Given a mark \(b\in B\) between \(y,z\), a lift containing \(y\)
+forces every mark strictly between \(y\) and \(b\) into \(B\).
+A lift containing \(z\) does the same between \(b\) and \(z\).
+Thus \(B=B_0\).
+
+Finally, suppose both selected marks straddle the families and fix
+\(b\in B\). Positions of an old leaf \(x\) relative to \(y,b,z\) are
+the same in the two reference frontiers by protection. If \(x<y\),
+all lifts excluding \(y\) exclude \(x\), by their interval property.
+If \(y<x<b\), all lifts containing \(y\) contain \(x\).
+On the other side of \(b\), use \(z\) in the same way.
+This gives the required within-tree uniformity.
+\end{proof}

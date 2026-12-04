@@ -1,0 +1,10 @@
+.lake/
+__pycache__/
+*.olean
+*.ilean
+*.log
+/paper/*.aux
+/paper/*.bbl
+/paper/*.blg
+/paper/*.out
+/paper/*.synctex.gz

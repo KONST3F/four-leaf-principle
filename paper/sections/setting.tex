@@ -1,0 +1,101 @@
+\section{Introduction and statements}\label{sec:setting}
+
+In a tanglegram, two rooted trees display hierarchies on the same set of
+labels. Rotating a subtree changes the order in which the hierarchies are
+read and can create or remove crossings of the matching. Optimization
+over these rotations is NP-hard, and algorithms parameterized by the
+number of crossings are known \cite{Buchin,BoeckerEtAl}. Here we ask how
+many leaves are needed to certify that a given crossing budget is
+insufficient.
+
+Czabarka, Sz\'ekely and Wagner characterized planar binary tanglegrams by
+two forbidden induced tanglegrams on four leaves \cite[Theorem~4]{CzabarkaSzekelyWagner}.
+Czabarka, Smith and Sz\'ekely asked whether an analogous finite list exists
+for each bound \(k\) on the crossing number \cite[Problem~1(i)]{CzabarkaSmithSzekely}.
+Their infinite antichain of planar tanglegrams prevents an argument using
+well-quasi-ordering of the whole induced order. The bound of eight leaves
+for threshold two was announced by Sz\'ekely as joint work with Czabarka
+and Helm \cite{CriticalAnnouncement}. The predecessor
+\emph{Finite Induced Obstructions for the Tanglegram Crossing Number}
+established the finite characterization with the upper bound
+\(4\cdot3^{r-1}\) and determined the exact sizes at the first four
+thresholds \cite{Finiteness}. We give the exact bound at every threshold
+using a result on adding leaves to an arbitrary retained set.
+
+We determine the maximum size of an inclusion-minimal
+obstruction. Counting nonplanar induced quartets is a separate parameter.
+Czabarka, Helm and Sz\'ekely
+showed that a tanglegram with just one such quartet has crossing number
+one \cite[Theorem~2]{CzabarkaHelmSzekely}. The companion work
+\emph{Bounding the Tangle Crossing Number by Nonplanar Induced Quartets}
+gives an upper bound \(\binom{4k}{2}\) in terms of the number \(k\)
+of nonplanar quartets \cite{Quartets}. Its construction protects leaves
+outside the union of those quartets. The protection lemma below applies to
+arbitrary prescribed marks via local tests. Our bound on obstruction
+size gives no count of new nonplanar quartets when the crossing cost rises.
+
+\subsection{Binary trees and crossing costs}
+
+A rooted full binary tree has zero or two children at each vertex.
+Its leaves have distinct labels, and its children are initially unordered.
+A \emph{clade} is the set of leaf descendants of a vertex, including
+singletons and the full leaf set. Two clades of one tree are nested or
+disjoint. A \emph{frontier} is the leaf order obtained by choosing the
+order of the two children independently at each fork. In particular,
+clades are intervals in every frontier. For a nonempty label set \(S\),
+the induced tree retains the paths to \(S\) and suppresses unary vertices,
+including unary roots. Restricting a frontier gives a frontier of the
+induced tree. Conversely, choices at the surviving forks can be extended
+independently to the deleted forks, so every induced frontier arises this way.
+
+A tanglegram \(T=(L,R)\) has the same label set \(X\) on both sides.
+Its size is \(|X|\), the number of matched labels or leaves on either side.
+A layout is a pair of frontiers. We read both frontiers in the same
+direction along the parallel leaf lines. An unordered pair of labels
+crosses exactly when the two orders disagree on it. Let \(w\) assign a
+real weight to each unordered pair of distinct labels in \(X\).
+For \(S\subseteq X\), write \(c_w(S)\) for the minimum weight of
+the crossing pairs in the induced tanglegram on \(S\), with inherited
+weights. Put \(c_w(\varnothing)=0\). The minimum exists since the layout
+set is finite. We may minimize over full layouts while charging only
+pairs contained in \(S\). Nonnegative weights on the larger restriction
+give monotonicity under inclusion. At unit weights we write
+\(c(S)=\crt(T|_S)\).
+
+For disjoint \(W,J\subseteq X\), protection of \(J\) on \(W\cup J\)
+means agreement of the two frontiers on every pair with at least one
+endpoint in \(J\). It imposes no condition on the pairs inside \(W\).
+
+\begin{theorem}[Four-leaf principle]\label{thm:four}
+Let \(W,J\subseteq X\) be disjoint. Assume that \(w\) is nonnegative on
+pairs in \(W\cup J\) and strictly positive on all such pairs with an
+endpoint in \(J\). If \(c_w(W\cup J)>c_w(W)\), there is an
+\(I\subseteq J\) with \(|I|\le4\) and \(c_w(W\cup I)>c_w(W)\).
+\end{theorem}
+
+For a positive integer \(r\), call an instance \emph{\(r\)-critical}
+if its cost is at least \(r\) and each proper induced restriction has
+cost below \(r\). Let \(M(r)\) be the largest size of an \(r\)-critical
+instance at unit weights. Let \(M(r,t)\) be the maximum when at most
+\(t\) unordered comparisons are designated free in advance and the
+others have weight one. Under restriction a designated pair retains
+weight zero whenever both labels survive.
+
+\begin{theorem}[Exact critical sizes]\label{thm:critical}
+For integers \(r\ge1\) and \(t\ge0\),
+\[
+M(r)=4r,\qquad M(r,t)=4r+2t.
+\]
+More generally, with nonnegative integer weights and positive weights
+outside a fixed list of at most \(t\) pairs, every instance of cost at
+least \(r\) has an induced restriction on at most \(4r+2t\) leaves of
+cost at least \(r\).
+\end{theorem}
+
+For \(k\ge0\), Theorem~\ref{thm:critical} gives a finite forbidden induced
+characterization at crossing budget \(k\), with \(r=k+1\). There are
+finitely many binary tree pairs and matchings up to isomorphism at a
+bounded size. A tanglegram outside the class has an induced minimal
+obstruction, and monotonicity excludes every such obstruction from a
+tanglegram in the class. The theorem determines the maximum size of a
+member of this list.

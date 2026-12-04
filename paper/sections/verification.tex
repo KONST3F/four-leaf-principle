@@ -1,0 +1,67 @@
+\section{Formal verification and scope}\label{sec:lean}
+
+The accompanying Lean~4 development uses the same labelled full binary
+trees and layout model as \cite{Quartets,Finiteness}. A weight is a real
+function on finite sets of natural labels, used only on two-element
+sets. The minimum over filtered crossing sets of full layouts agrees
+with the minimum over pruned layouts. At unit weights it agrees with
+the original crossing number. The ordinary criticality theorem uses
+\texttt{Critical.RCritical}, whose full-instance cost need only reach
+the threshold. The empty restriction is handled at cost zero.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{.31\linewidth}p{.63\linewidth}@{}}
+\toprule
+Claim & Representative declarations in namespace \texttt{FourLeaf} \\
+\midrule
+Pruning and unit costs & \texttt{price\_eq\_of\_prune}, \texttt{unit\_price}\\
+Protection & \texttt{protection\_local}\\
+Selection & \texttt{Hexagon.exists\_good}, \texttt{exists\_goodPair}\\
+Exchange & \texttt{Interaction.clade\_bridge}, \newline
+           \texttt{Interaction.pairInteraction}\\
+Strict growth & \texttt{weighted\_extension}\\
+Ordinary threshold & \texttt{pruned\_witness}, \texttt{exactMaximum}\\
+Integer and free-pair thresholds & \texttt{integer\_witness}, \newline
+   \texttt{exists\_ladder}, \texttt{exactMaximumWithHoles}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Lemma~\ref{lem:protect} uses boundary traversals here. Lean proves the
+same statement by gluing compatible orders of traced hierarchies. For
+selection, Lean works directly with incomplete noncrossing chord
+families and proves a propositional implication on six vertices. Thus
+it requires no enumeration of triangulations or appeal to an external
+solver. The proof of exchange uses the same clade sums as the manuscript.
+The example with seven leaves and the seed checks for the ladder are
+verified by small kernel computations. The archive maps each statement
+to its source and gives commands for building, reporting transitive
+axioms and replaying the proofs with the bundled kernel checker.
+
+The weighted growth statement uses real weights. A bound on the number
+of strict increases needed to reach an integer threshold uses integral
+costs. The free list is fixed in advance and inherited by restriction.
+The result concerns two full binary trees and the sum of crossings of
+unordered matching-edge pairs. In particular Problem~1(ii) of
+\cite{CzabarkaSmithSzekely} asks about a set of pairwise crossing matching
+edges, which is a different optimization criterion.
+
+\section*{Use of AI and review status}
+
+The mathematical proof, Lean~4 formalization and manuscript were
+developed with a multi-agent AI system in a human-directed investigation.
+The principal theorems have been checked in Lean~4. Independent
+external peer review is welcome.
+
+\Needspace{6\baselineskip}
+\paragraph{Citation.} Please cite this work by its title and repository URL.
+\par\noindent\emph{\papertitle} (2026).
+\par\noindent\url{https://github.com/KONST3F/four-leaf-principle}
+
+\paragraph{License.} The original manuscript, figures and documentation
+are licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The Lean formalization and supporting code are licensed under
+\href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0}.
+Third-party materials retain their own terms.

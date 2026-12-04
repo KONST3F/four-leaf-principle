@@ -1,0 +1,135 @@
+\section{Sharpness with fixed free comparisons}\label{sec:sharp}
+
+Start with \(W\) equal to the union of the endpoints of the designated
+free pairs. Its size is at most \(2t\). If its cost is below \(r\),
+apply Theorem~\ref{thm:four} using all remaining labels as the
+proposed additions. Every pair meeting the additions is paid.
+Adjoin a witness of size at most four. The cost increases by at
+least one because all weights are integers. Within at most \(r\)
+steps we reach the threshold, even if the cost sometimes increases
+by more than one. This proves the bound for all reached thresholds,
+and criticality forces a witness to be the full set of labels.
+
+For sharpness at unit costs, pair \(((a,b),(c,d))\) with
+\(((a,c),(b,d))\). A common order of the four marks would require
+four distinct adjacencies, but a linear order has only three.
+The orders \(abcd\) and \(acbd\) have a single crossing. Each
+three-label restriction admits a common order. More generally, any
+two binary trees on three labels have either the same cherry or two
+cherries that can be the two adjacencies of a three-label order.
+
+Join instances on disjoint labels by using the same top binary tree
+of blocks on both sides. Each layout restricts to a layout on
+each block. With nonnegative costs the sum of the block optima
+is a lower bound, even after restricting to an arbitrary subset
+of labels. An identical frontier of the top tree on both sides
+and optimal layouts in the surviving blocks attain this sum.
+Thus \(r\) independent copies of the displayed quartet give
+an \(r\)-critical tanglegram on \(4r\) labels.
+With \(t\) free pairs, one block will be replaced by a cost-one
+critical instance on \(4+2t\) leaves.
+
+\Needspace{8\baselineskip}
+\begin{lemma}[Ladder construction]\label{lem:ladder}
+For every \(t\ge0\), there is a tanglegram on \(4+2t\) leaves
+with \(t\) free pairs, cost one, and cost zero on every proper
+restriction.
+\end{lemma}
+
+\begin{proof}
+Throughout the construction the two trees have the form \((U,a)\)
+and \((V,b)\) on the same labels, with distinct terminals \(a,b\).
+The terminal comparison \(ab\) is paid. Every other comparison is
+called nonterminal, including pairs with exactly one terminal.
+We maintain a bit \(s\) with the following properties.
+\begin{enumerate}
+\item All paid nonterminal comparisons can be made to agree.
+      In every such layout the crossing bit of \(ab\) equals \(s\).
+\item For every label \(x\ne b\), there is a full layout whose
+      terminal bit is \(1-s\) and whose paid nonterminal comparisons
+      agree except possibly on pairs containing \(x\).
+\end{enumerate}
+
+For the seed \(U=((0,3),1)\), \(a=2,b=3\). Use
+\(V=((2,0),1)\) for \(s=1\) and \(V=((1,2),0)\) for \(s=0\).
+The following table supplies a full witness and a repair for each
+\(x\ne b\). Each entry is a pair of full frontiers.
+\begin{center}
+\begin{tabular}{c cc}
+\toprule
+Omitted label in the nonterminal tests & \(s=1\) & \(s=0\)\\
+\midrule
+None & \(1032,\ 1023\) & \(2103,\ 2103\)\\
+\(0\) & \(0312,\ 3120\) & \(2031,\ 3210\)\\
+\(1\) & \(2031,\ 2013\) & \(0312,\ 0123\)\\
+\(2\) & \(2103,\ 1203\) & \(1032,\ 1203\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the forced bit, normalize \(0<3\) by reversing both orders
+if necessary. The four possible left orders are
+\(0312,1032,2031,2103\). In the sign-one seed the right order must
+end in \(3\), since \(b=3\) is extreme and \(0<3\). Its four choices
+are \(2013,0213,1203,1023\). Agreement on the five nonterminal
+pairs leaves only \(1032,1023\).
+For the sign-zero seed the right choices are
+\(1203,2103,0123,0213\). Agreement leaves \(2103,2103\) with the
+chosen normalization, and gives terminal bit zero.
+
+For a new rung, add fresh labels \(c,d\), make \(ab\) free and
+replace the two trees by
+\[
+  \bigl((U,(a,d)),c\bigr), \qquad
+  \bigl(((V,c),b),d\bigr).
+\]
+The new terminals are \(c,d\). Figure~\ref{fig:ladder} labels all forks
+needed in the induction. In the parenthesis order use \(p,q\) for the
+old root bits, retained at the forks \((U,(a,d))\) and \(((V,c),b)\).
+Use \(f,g\) for the new root bits, \(h\) at \((a,d)\) and \(i\) at
+\((V,c)\). A bit one swaps the children. The terminal crossing bit
+before the rung is the indicator of \(p=q\). All old comparisons
+persist with the old bits. The new comparison \(xc\) for old \(x\)
+agrees exactly when \(f=i\) if \(x\ne b\), and when \(f\ne q\)
+if \(x=b\). For \(xd\) the corresponding conditions are \(g=p\)
+if \(x\ne a\), and \(g=h\) if \(x=a\). These identities follow
+by taking the separating fork on each side. The new terminal bit
+is the indicator of \(f=g\).
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/ladder}
+\caption{One ladder rung. The subtrees \(U,V\) retain their old
+orientations. The old terminal pair \(ab\) becomes free. The labels
+\(c,d\) are the new terminals. Letters at internal vertices are
+orientation bits.}\label{fig:ladder}
+\end{figure}
+
+A layout agreeing on all paid nonterminal pairs after growth induces
+an old layout of the same kind. Agreement on \(bc,bd\) forces
+\(f=1-q\) and \(g=p\), so the new terminal bit is \(1-s\).
+For a witness set \(i=f,\ h=g\) with those choices.
+For a repair at \(x\notin\{b,c,d\}\), extend the old repair by
+the same choices. It reverses the forced new bit while its only
+possible paid nonterminal errors still touch \(x\).
+For a repair at \(x=b\) or \(x=c\) use the old witness and
+choose \(f=i=q,\ g=h=p\). Now the only potential paid nonterminal
+error is \(bc\), and the terminal bit is \(s\).
+The new invariant excludes \(d\) from its repair requirement.
+This completes the induction.
+
+Choose the seed sign so that the terminal bit is one after \(t\)
+rungs. There is one new free pair per rung and it is distinct
+from all earlier pairs. A paid crossing is unavoidable, and the
+witness crosses just the paid terminal pair among paid pairs.
+On deleting the last terminal \(b\) of the final instance use its
+unrepaired witness. For any other deletion use the corresponding
+repair, which agrees also on the terminal pair if it survives.
+Further restrictions preserve cost zero by monotonicity.
+The construction has \(4+2t\) labels.
+\end{proof}
+
+Joining the ladder with \(r-1\) ordinary quartet blocks now gives
+cost \(r\) and a decrease after every single deletion. Every proper
+restriction lies inside at least one such deletion. The resulting
+critical instance has \(4+2t+4(r-1)=4r+2t\) labels.
+This proves Theorem~\ref{thm:critical}.

@@ -1,0 +1,29 @@
+# Review of the public statements
+
+This is a separate internal reading by an AI agent who also contributed parts of the formalization. It addresses the meaning of the statements. Consult the build report for the execution and replay status of the final package.
+
+## Verdict
+
+I found no missing mathematical hypothesis in the target definitions and no weakening of the requested bounds in the public statements. In particular, the final declarations in [FourLeaf.lean](../lean/FourLeaf.lean) do not assume a protection theorem, a geometric selection theorem, an exchange principle or the existence of a ladder. Those dependencies are supplied by proofs. Several intermediate implications expose such arguments for modularity.
+
+## Model and restriction
+
+I compared the vendored files byte for byte with their local sources and checked the listed SHA-256 digests. The inventory at review comprised 21 modules from the critical-finiteness project and four from the crossing-bound project. The copies of Model, Restriction and CommonClusters also agree with both source projects.
+
+* [Model](../lean/Tanglegrams/Model.lean) encodes a finite nonempty rooted full binary tree by leaves and ordered forks. At each fork, either concatenation of its children's frontiers is allowed. Hence the stored order of the children places no restriction on admissible layouts. The two trees have duplicate-free leaves and identical label sets. Naming each matched pair by a different natural number encodes an arbitrary perfect matching. Choosing such names is a mathematical convention. No additional geometric drawing type or theorem about all possible encodings is needed for this model.
+* In a layout, counting a two-element set once when its orders disagree counts precisely the inverted pairs of matching edges. This is the usual combinatorial crossing count with both frontiers read in the same direction. Multiple coincident geometric intersections, if allowed by a drawing convention, would still count by pairs.
+* [Restriction](../lean/Tanglegrams/Restriction.lean) removes missing leaves and suppresses unary vertices, including a possible unary root. In [CriticalBound](../lean/Critical/CriticalBound.lean), `exists_pruned_tanglegram` gives the actual restriction whenever the intersection with the label set is nonempty. The image equality `pruned_layouts` includes extension of every pruned layout. The identity `pruned_crossings` identifies exactly the retained crossing pairs. Thus minimizing over all original layouts in [Spec](../lean/FourLeaf/Spec.lean) gives the pruned minimum, as formalized by `price_eq_of_prune` in [Weights](../lean/FourLeaf/Weights.lean). On the empty set every sum is empty. There is no need for an empty tree constructor.
+
+## Quantifiers and extremality
+
+1. `weighted_extension` allows arbitrary real values on the domain of finite sets. Only unordered two-element subsets of the relevant union are read. The admissibility condition means nonnegativity there and strict positivity on pairs with at least one new endpoint. Old zeros, empty old sets, repeated optimal costs and arbitrary values outside this domain are allowed. Strict growth is compared with the original old minimum. The witness is a subset of the proposed additions.
+2. `unit_price` identifies the restriction minimum at weight one with the cast of the original crossing number on that restriction. `hasFourLeafExtension` quantifies over every old cost. `linear_witness` works for any threshold reached by the full crossing number and includes threshold zero.
+3. `exactMaximum` uses the imported [Critical.RCritical](../lean/Critical/Finiteness.lean) itself. This predicate uses the weak lower inequality on the full tree and a strict upper inequality on every proper nonempty restriction. Its equivalence with actual pruning is `rCritical_iff_pruned`. For each positive threshold the statement gives both the universal upper bound and an attaining critical example. The stronger equality of cost and threshold used in constructing examples is absent from the upper-bound hypothesis.
+4. `exactMaximumWithHoles` fixes one set H of at most t genuine unordered pairs. Every restriction uses the very same weight function, so the only surviving holes are those with both endpoints retained. The maximum is over instances together with the chosen H. This does not optimize H anew for each layout or restriction. Including the empty proper restriction in weighted criticality is harmless for a positive threshold. The upper and attaining statements include t = 0.
+5. `integer_witness` and `integer_critical_bound` allow natural-valued costs, required to be positive outside H. Inside H they may even be positive. This includes the requested setting where they vanish on H. No linear bound for arbitrary positive real costs at an absolute threshold is asserted.
+
+## Scope of the trust checks
+
+I checked the normalized target source against [its recorded digest](../blueprint/spec.sha256). [Verify](../lean/Verify.lean) restates the principal targets with expanded hypotheses and asks Lean for transitive axiom dependencies. The digest and type checks detect accidental drift relative to the retained definitions. They operate within a shared environment and by themselves provide neither authentication of the archive nor an independent comparison of environments. A source scan for forbidden tokens is supplementary. The final build, dependency checks, axiom reports and kernel replay must be considered separately.
+
+For the geometric selection, separation and ladder modules I also ran the axiom queries directly. The six queries for `Hexagon.exists_good`, `exists_goodPair_of_subset`, `exists_goodPair`, `Interaction.separated_of_goodPair`, `Ladder.Frame.exists_signal` and `exists_ladder` each reported only `propext`, `Classical.choice` and `Quot.sound`. The small finite arguments in these modules use ordinary kernel-checkable proofs.

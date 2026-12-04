@@ -1,0 +1,185 @@
+\section{Exchanging two protected layouts}\label{sec:exchange}
+
+Fix disjoint \(W,J\), a reference layout protecting \(J\), and the
+two selected marks \(y,z\) of Lemma~\ref{lem:select}. Keep \(D=J\setminus
+\{y,z\}\). Let \(\mathcal C\) be the union of the clade families from
+both trees, counting a common clade only once. All layouts below may
+be viewed as full layouts, with crossing pairs on a restriction read
+only when both endpoints survive.
+
+\begin{lemma}[Exact exchange]\label{lem:exchange}
+Given layouts on \(W\cup D\cup\{y\}\) and \(W\cup D\cup\{z\}\)
+protecting all their marks, there exist layouts on
+\(W\cup J\) and \(W\cup D\) protecting all their marks such that
+every unordered pair has the same total crossing multiplicity in
+the two output layouts as in the two input layouts. A pair absent
+from a restriction contributes zero.
+\end{lemma}
+
+\subsection{Clade coordinates}
+
+Relative to the reference, let the change in the crossing bit of
+\(\{a,b\}\) be measured in \(\F\). Changes have the form
+\[
+  m_f(\{a,b\})=\sum_{C\in\mathcal C,\ \{a,b\}\subseteq C} f(C).
+\]
+In fact the layout obtained by reversing a clade reverses every pair
+inside it and preserves all other comparisons. Reversing all
+descendant forks of the clade realizes that reversal in one tree.
+For a clade common to both trees choose one side to realize its
+coefficient. Conversely, an individual fork flip is the sum of
+the reversals of its clade and of its two children. Every pair of
+frontiers is reachable from the reference by individual flips.
+These observations give both directions of the representation.
+
+For each trace \(B\subseteq D\) write
+\[
+  m_{f,B}(K)=\sum_{\substack{C\in\mathcal C\\ C\cap D=B,\ K\subseteq C}} f(C)
+\]
+for the partial sum, allowing \(K\) also to be empty or a singleton.
+We will use two vanishing properties. Suppose that a coefficient vector
+\(f\) represents a layout on \(W\cup P\), with \(D\subseteq P\subseteq J\),
+protecting \(P\). Then \(m_f(\{x,d\})=0\) whenever \(x\in W\cup P\),
+\(d\in P\) and \(x\ne d\), since both it and the reference agree
+on that pair.
+
+First, if \(|B|\ge2\), then \(m_{f,B}(\varnothing)=0\).
+Choose two marks in \(B\) separated by the top splits of both
+induced trees on \(B\). The two bipartitions have a simultaneously
+separated pair by the argument in Lemma~\ref{lem:family}.
+A clade containing the chosen pair contains \(B\), because in each
+tree their lowest common ancestor spans \(B\). Thus the total
+change on the pair is the sum of the empty-set partial sums with
+trace containing \(B\). It is zero. Descending induction on
+\(|B|\) proves the claim.
+
+Second, for \(x\in(W\cup P)\setminus D\) and \(B\ne\varnothing\),
+we have \(m_{f,B}(\{x\})=0\). If all lifts contain \(x\), use the first
+property. In that case \(B\) cannot be a singleton, since the singleton
+itself is a clade missing \(x\). If some lift misses \(x\), on its side
+every clade containing \(x\) and meeting \(B\) contains \(B\) by laminarity.
+On the other side the clades containing \(x\) and missing a part of \(B\)
+form a chain. Pick \(b\in B\) outside the largest such clade, or
+take any \(b\in B\) if there is none. Now every clade containing
+\(x,b\) contains \(B\). The zero total change on this pair is
+the sum of \(m_{f,A}(\{x\})\) over \(A\supseteq B\).
+Descending induction gives the second property. If a family of lifts
+is empty, its sum is already zero.
+
+These two properties show that pairs in \(W\cup P\) with an endpoint in
+\(D\) have zero change at each trace individually. When all endpoints in \(D\)
+are in the trace, the sum on two such endpoints is the empty-set sum,
+and the sum with an endpoint outside \(D\) is a singleton sum.
+An endpoint in \(D\) missing from the trace makes the partial sum zero.
+
+\subsection{The trace of a changing pair}
+
+Suppose \(a,b\in (W\cup P)\setminus D\) are distinct and
+\(m_{f,B}(\{a,b\})\ne0\) for \(B\ne\varnothing\).
+There must be a lift containing \(a\) and missing \(b\) and another
+containing \(b\) and missing \(a\). Without either witness the sum
+would equal one of the vanishing singleton sums. The two witnesses
+lie on opposite sides since lifts in one tree with a common nonempty
+trace are nested. Every clade on either side containing both \(a,b\)
+must contain that side's witness by laminarity. In particular every
+clade carrying the pair has trace containing \(B\). The same
+conclusion holds tautologically for a nonzero partial sum at
+\(B=\varnothing\). A trace supporting a nonzero change is therefore
+the least trace of a clade carrying the pair. Two different traces
+cannot contribute, even across different coefficient vectors satisfying
+the same singleton identities for these endpoints. In particular, if
+the total change of a protected pair is zero, a partial sum for that
+pair must be zero as well.
+
+\subsection{Combining the coefficients}
+
+\begin{proof}[Proof of Lemma~\ref{lem:exchange}]
+Let \(f\) encode the first input (retaining \(y\)), and \(g\) the
+second (retaining \(z\)). We define \(u\) by giving its values on
+each lift family over \(B\) in the union \(\mathcal C\).
+
+If \(B=\varnothing\), choose an intervening mark \(d\in D\).
+A clade missing \(d\) lies on one side of \(d\) in its own frontier.
+For its retained labels, side relative to \(d\) is the same in
+both reference frontiers. Use \(f\) for clades on the side of \(y\)
+and \(g\) on the side of \(z\), with arbitrary coefficients on
+clades empty of retained labels. A pair carried by any such clade
+has both endpoints on the same side of \(d\). In particular all clades
+carrying a pair with \(y\) use \(f\), and all clades carrying a pair with
+\(z\) use \(g\). No such clade carries \(yz\). Pairs incident with
+\(D\) are absent from this trace. Thus every retained marked pair has
+zero partial change, and each old pair copies one input partial sum.
+
+For a nonempty trace, suppose \(z\) is uniform across the lifts.
+Use \(f\). If every lift omits \(z\), the restored pairs have zero
+partial sums. If every lift contains \(z\), the trace has size at
+least two, since singleton clades miss \(z\). For the second endpoint
+\(x\) of the pair, the sum equals \(m_{f,B}(\varnothing)\) if \(x\in B\)
+and \(m_{f,B}(\{x\})\) if \(x\in W\cup\{y\}\). If \(x\in D\setminus B\),
+no lift contains \(x\). In all three cases the partial sum is zero.
+If \(y\) is uniform instead, use \(g\) by the same reasoning.
+
+Suppose neither is uniform. Set \(u=0\) on the lifts. If there are
+lifts on only one side, all old pair sums already vanish by the two
+witness criterion. Otherwise both marks straddle. No lift belongs
+to both trees, and the trace has at least two elements, since a
+singleton clade cannot contain \(y\). On the side whose lifts all
+contain \(y\), the total coefficient of \(f\) is \(m_{f,B}(\{y\})=0\).
+On the other side it is zero by \(m_{f,B}(\varnothing)=0\).
+For an old label, its singleton sum vanishes on the side where its
+membership is uniform, by the zero total on that side. The sum
+vanishes on the other side by \(m_{f,B}(\{x\})=0\). In the
+chain of lifts on either side, the lifts containing \(a\) and
+the lifts containing \(b\) are nested final segments. Thus the
+sum on \(\{a,b\}\) equals one of the singleton sums and is zero on
+each side. Use \(z\) to reach the same conclusion for \(g\).
+Setting \(u=0\) thus preserves the old contributions while leaving
+all marks protected.
+
+In every trace the full layout given by \(u\) protects marked
+pairs and copies one input partial sum on each old pair.
+On old pairs there is at most one trace contributing for any of the
+three vectors, by the least-trace property. Hence the total change
+on each old pair coincides with the change in one of the inputs.
+Use \(v=f+g-u\) as coefficients for the double deletion.
+It protects \(D\), because on the retained pairs incident with
+\(D\) the three terms vanish. On each old pair it gives the other
+input bit after addition of the reference bit.
+Thus the two output crossing bits are a permutation of the two input
+bits on every old pair. Protected pairs contribute zero on each
+restriction on which they appear. This proves equality of multiplicities
+as integers.
+\end{proof}
+
+\subsection{The minimum cannot require five additions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+Take a smallest raising subset \(K\subseteq J\), and put \(q=c_w(W)\).
+If \(|K|\le4\) there is nothing further to show. Otherwise a layout
+of every proper restriction \(W\cup I\) for \(I\subsetneq K\)
+can be chosen with cost \(q\). Such a layout already pays at least
+\(q\) on \(W\), so any crossing involving a new label would make its
+total cost exceed \(q\). Thus every such optimum protects \(I\).
+Lemma~\ref{lem:protect} supplies a layout protecting all of \(K\).
+Apply Lemma~\ref{lem:select} and exchange the two optima on the
+chosen single deletions using Lemma~\ref{lem:exchange}.
+Their combined cost is \(2q\), which is preserved by exchange.
+The double deletion still contains \(W\) and costs at least \(q\).
+The resulting full layout therefore costs at most \(q\), a contradiction.
+\end{proof}
+
+\begin{example}[The choice of pair matters]\label{ex:seven}
+Take \(L=((0,(1,((2,(3,5)),6))),4)\) and
+\(R=(((0,1),2),((3,6),(5,4)))\), in parenthesis notation for forks.
+The reference orders \(0123564\) and \(0123654\) protect the five
+marks \(0,1,2,3,4\). Marks \(2,4\) have \(3\) between them.
+Deleting \(2\) gives common order \(016354\), and deleting \(4\)
+gives \(012536\). But the full instance has the nonplanar quartet
+\(\{2,4,5,6\}\). On that quartet both trees are caterpillars.
+The left requires \(2,5\) adjacent and \(4\) extreme, and the
+right requires \(4,5\) adjacent and \(2\) extreme. The three
+labels \(2,5,4\) must form a consecutive block with both ends
+extreme, leaving no position for \(6\). The output of the exchange
+cannot have zero crossings on the full instance. Hence an intervening
+mark alone is insufficient.
+\end{example}

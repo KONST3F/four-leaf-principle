@@ -1,0 +1,3 @@
+# Keep the bytes named in SHA256SUMS.txt on every platform.
+* -text -filter -ident -working-tree-encoding
+*.pdf binary

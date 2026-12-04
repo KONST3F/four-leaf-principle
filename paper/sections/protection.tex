@@ -1,0 +1,210 @@
+\section{Locality of protection}\label{sec:protection}
+
+\begin{lemma}[Common frontiers of a family]\label{lem:family}
+Suppose finitely many rooted full binary trees on the same labels share
+a frontier on every restriction to at most four labels. They share a
+frontier on the full label set.
+\end{lemma}
+
+\begin{proof}
+Fix a base tree \(A\). By the tanglegram Kuratowski theorem
+\cite[Theorem~4]{CzabarkaSzekelyWagner}, \(A\) and each partner have
+a common frontier. For a fixed partner \(B\), cut the internal edges
+of \(A\) immediately above its proper common clades with \(B\).
+Within each resulting component the fork orientations of \(A\) in
+common frontiers differ only by a simultaneous reversal. Here is a
+proof of this fact. Decompose both trees into the two binary refinements
+at each node of the common hierarchy. The leaves of a refinement are
+the immediate blocks of that hierarchy. The refinements have no proper
+common clade of size at least two. Make a bipartite graph on their forks
+in which a pair of blocks joins its two lowest common ancestors.
+Differences of orientations between two common frontiers agree across
+these edges. From each fork there is an edge to the lowest ancestor of
+its entire clade on the other side. Indeed the two child partitions of
+that clade separate some pair simultaneously. If every pair separated
+by the first split lay in a single part of the second, the second split
+would be constant. Following these edges increases the clade until the
+whole block set is reached, since equality at a proper nonsingleton
+clade is excluded. The two root forks are also adjacent. The graph is
+therefore connected. A simultaneous reversal is realized by reversing
+the whole local refinement on both sides. Local comparisons belong to
+exactly one refinement, so choices at different nodes are independent.
+
+Consequently, a partner prescribes the relative orientation of the two
+forks on each internal edge of \(A\) above a clade \(V\) missing in
+that partner. These prescriptions suffice. The graph of internal edges
+is a tree, so failure for the family requires incompatible prescriptions
+by two partners \(B,C\) on the same edge. Write \(S\) for the other
+child clade at its upper fork.
+
+Choose \(a,b\in V\) separated by the top splits of \(A|_V,B|_V,C|_V\).
+To justify the choice, record the three membership bits of every label.
+If no complementary profiles occur, relabel the sides so one profile
+is \(000\). If a profile of weight two occurs, say \(110\), variation
+in the third coordinate requires \(101\) or \(011\), since \(001\)
+and \(111\) are excluded. This gives three labels on which the three
+splits isolate three different singletons. If no profile of weight two
+occurs, all three profiles of weight one are necessary and give the
+same conclusion. Each induced tree on that triple would require a
+different pair to be adjacent. A linear order of three labels has
+only two adjacencies, contradicting local agreement.
+
+For each partner choose a label \(d\) outside \(V\) below the lowest
+ancestor spanning \(V\) in that partner. Such a label exists because
+\(V\) is missing. Prefer a label in \(S\) if available. If \(d\in S\),
+on \(a,b,d\) the base requires \(a,b\) adjacent, and the partner requires
+\(d\) adjacent to one specified member of that pair. This fixes the
+base parity across the edge. If \(d\notin S\) and the partner's
+spanning clade misses \(S\), add any \(s\in S\). On \(a,b,s,d\),
+the base puts \(d\) at an end and the partner puts \(s\) at an end.
+The two occupy opposite ends. The partner's cherry on \(a,b,d\) now
+fixes the order of \(a,b\) relative to \(s\), up to full reversal.
+The parity in each test is the full one because the partner and
+base share a full frontier.
+
+If both partners can choose in \(S\), keep the two choices and \(a,b\).
+If just one can, its choice serves as \(s\) for the other. If both
+spanning clades miss \(S\) and share an outside label \(d\), use it in
+both tests. In these cases at most four labels witness the incompatible
+parities. Otherwise the outside parts of the two spanning clades are
+disjoint. Choose \(d_B,d_C\) from them and retain \(a,s,d_B,d_C\).
+The three trees require \(a\) to be adjacent respectively to \(s,d_B,d_C\).
+Indeed \(a,s\) lie under the base upper fork with both outside labels
+excluded, and each partner's spanning clade contains \(a\) and exactly
+its own outside label in this test. Three neighbours are impossible
+in a linear frontier. This completes the proof.
+\end{proof}
+
+\begin{lemma}[Four marks suffice to test protection]\label{lem:protect}
+Fix \(W,J\) as in Theorem~\ref{thm:four}. If every \(I\subseteq J\)
+of size at most four can be protected on \(W\cup I\), there is a
+layout protecting \(J\) on \(W\cup J\).
+\end{lemma}
+
+\begin{proof}
+Work on the restriction to \(W\cup J\). When \(|J|\le4\), use \(I=J\).
+Otherwise the marks \(J\) have a common frontier by the ordinary
+quartet theorem. Add a common auxiliary leaf \(\ast\) above the roots
+by attaching it to each old root and forgetting the root designation.
+Reading a cyclic frontier starting after \(\ast\) recovers the linear
+frontier. Mark \(\ast\) as well. In each unrooted tree take the minimal
+subtree on all marks and suppress vertices of degree two. Call the
+result its \emph{skeleton}. A \emph{gap} is the part of the cyclic
+frontier between consecutive marks. A layout protects \(J\) exactly
+when the skeleton frontiers coincide and each old leaf occupies the
+same gap on the two sides. This follows by comparing that leaf with
+every mark in the linear orders cut at \(\ast\).
+
+Each component off an unsuppressed skeleton is a branch attached to
+one skeleton edge at a subdivision point. Its leaves must occupy one
+gap. Group the old leaves by the equivalence relation generated by
+sharing such a branch on either side. All leaves in a group must go
+in the same gap. Given skeleton orientations and a gap traversing each
+attachment edge of a group, all its branches can be inserted there.
+The choice at an attachment vertex places its branch on either side
+of that edge, independently at every attachment. Each side of an edge
+lies on one boundary traversal between consecutive marks.
+
+First test individual groups. If a group \(G\) cannot be accommodated
+in any common frontier, form the family of trees on \(J\cup\{g\}\)
+obtained by retaining one leaf of \(G\) in turn from each side and
+renaming it \(g\). A common frontier of the family is equivalent to
+one common gap for \(G\). A frontier of \(J\) specifies all choices
+in a binary skeleton, since a pair separated by a fork determines
+its orientation. Thus a common family frontier gives usable choices
+in both skeletons and a gap traversing all the required edges.
+By Lemma~\ref{lem:family}, failure is witnessed by at most four labels
+in the family. Retain its marks from \(J\) along with all of \(W\).
+Removing marks cannot split any old branch into different gaps.
+The relations witnessing membership in \(G\) persist, since all old
+leaves are retained. A protected layout on the retained labels would
+therefore give a common frontier of the tested family, including \(g\)
+if it occurs. This is a contradiction.
+
+We now show that if every group is individually possible, any
+failure of simultaneous placement has a four-mark witness. Contract
+the noncommon internal splits of each skeleton to obtain the same
+tree \(H\) of common splits. Equivalently, cut at \(\ast\) and form
+the hierarchy of common clades, then restore \(\ast\).
+Each skeleton is a binary refinement of \(H\). Given a reference
+common frontier, the argument of Lemma~\ref{lem:family} gives one
+independent reflection per internal vertex of \(H\), reversing its
+cyclic port order in both trees. A port is an incident edge at a vertex.
+An attachment maps either to the midpoint of a common edge or to
+the vertex of \(H\) whose refinement contains its private edge.
+For a group \(G\), take the smallest connected subtree of \(H\),
+subdivided at the midpoints, containing these sites. A possible \(G\)
+has this subtree on its gap path and in particular it is a path.
+The boundary traversal in a cyclically ordered tree visits each
+corner between adjacent ports once and each edge side once.
+An oriented corner determines the next port for an arriving traversal.
+
+A group whose sites are all at one midpoint can choose either side
+there. In every other case, at each internal vertex touched by its path
+there is one required unordered corner. If the path has two directions
+at that vertex, these fix the corner. If it has just one, the end of the
+path must itself be an attachment at a private edge. The private split
+partitions the ports into two intervals of size at least two. A corner
+can lift through that edge precisely when it joins different intervals.
+There is at most one such corner using the specified port. If the entire
+path is a single vertex, there are private attachments from both trees.
+The two chosen private splits have different bipartitions and hence
+cannot have the same two boundary corners. Existence for each group
+then gives a unique required corner. Any further private attachments
+are compatible with this corner because the group is individually possible.
+
+For every whole common edge traversed between two required corners,
+the corner directions must agree along the edge. This imposes one
+parity relation between its endpoint reflection bits. A half-edge at
+a midpoint needs only its incident corner. The specified corners of
+a group determine one continuous boundary traversal when these relations
+hold. It extends in each direction to a mark. At a refined vertex,
+the segment between the two specified ports traverses a private edge
+exactly when the ports are separated by it, so the resulting gap
+traverses the required real attachment edges as well.
+Groups use disjoint branches, and all branches can be inserted
+simultaneously. Since \(H\) is a tree, inconsistency means two groups
+impose different parities on one internal edge \(uv\).
+
+\Needspace{3\baselineskip}
+For each endpoint of \(uv\), choose one representative mark from each
+of its two ports neighbouring \(uv\). The four representatives are
+distinct and may include \(\ast\). For each group and each endpoint,
+its required corner selects one of these two local representatives.
+Some old leaf in the group forces adjacency of that representative
+to the group's gap in the four-mark test. To see this, take a site for
+the group beyond the midpoint towards the endpoint. The group has
+such a site because its path reaches that endpoint. If the site is
+farther along a port beyond the endpoint, that port is the selected
+one. Its incident cut separates the representative and the old
+leaf from the other three marks. If the site is in the refinement
+at the endpoint, its private split separates the selected port from
+\(uv\). The other neighbouring port stays on the \(uv\) side, since
+the interval on that side has at least two ports. The edge from the
+attachment towards the \(uv\) side thus separates the same pair.
+After restriction, an unrooted split isolating the old leaf and
+representative forces them to be adjacent in the cyclic frontier on
+those five labels. The gap of the old leaf therefore abuts that
+representative even with all other leaves retained.
+
+Each group's two selected representatives must consequently be
+consecutive in the cyclic order of the four marks. Opposite parities
+mean that the two groups selected the same port at one end and
+different ports at the other. The two representatives at the first
+end are consecutive as well, by the common split \(uv\). One
+representative would have three distinct neighbours. This witness
+uses at most four real marks, retaining all of \(W\) to preserve
+the group relations. If \(\ast\) was not one of the four
+representatives, forget it after reading the cyclic order. This
+contradicts the assumed local protection. Figure~\ref{fig:ports}
+shows the three adjacency requirements.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\input{figures/ports}
+\caption{Left, the common edge and representatives from its adjacent
+ports. Right, the two groups require \(ac,ad\) to be adjacent
+pairs. The common split also requires \(ab\) (dashed).}
+\label{fig:ports}
+\end{figure}

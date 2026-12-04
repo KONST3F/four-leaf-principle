@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1.05cm,y=.8cm]
+\coordinate (u) at (-1.2,0);
+\coordinate (v) at (1.2,0);
+\draw[tree edge] (u)--(v) (u)--(-2.2,.95) (u)--(-2.2,-.95)
+  (v)--(2.2,.95) (v)--(2.2,-.95);
+\node[endpoint,label=below:$u$] at (u){};
+\node[endpoint,label=below:$v$] at (v){};
+\node[left] at (-2.2,.95) {$a$};
+\node[left] at (-2.2,-.95) {$b$};
+\node[right] at (2.2,.95) {$c$};
+\node[right] at (2.2,-.95) {$d$};
+\begin{scope}[xshift=5cm]
+  \node[endpoint,label=left:$a$] (a) at (-.6,0){};
+  \node[endpoint,label=above:$c$] (c) at (.6,.88){};
+  \node[endpoint,label=right:$b$] (b) at (.6,0){};
+  \node[endpoint,label=below:$d$] (d) at (.6,-.88){};
+  \draw[emphasis] (a)--(c) (a)--(d);
+  \draw[tree edge,densely dashed] (a)--(b);
+\end{scope}
+\end{tikzpicture}

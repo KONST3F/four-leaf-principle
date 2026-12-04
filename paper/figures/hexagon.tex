@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=1]
+\foreach \offset/\kind in {0/A,4.2/F}{
+  \begin{scope}[xshift=\offset cm]
+    \foreach \i in {0,...,5}{
+      \coordinate (P\i) at ({150-60*\i}:1.15);
+      \node at ({150-60*\i}:1.43) {$\i$};
+    }
+    \draw[tree edge] (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--cycle;
+    \draw[emphasis] (P0)--(P1) (P3)--(P4);
+    \if A\kind
+      \draw[densely dashed] (P1)--(P5)--(P3);
+      \draw[emphasis] (P1)--(P3);
+    \else
+      \draw[densely dashed] (P0)--(P2)--(P4);
+      \draw[emphasis] (P0)--(P4);
+    \fi
+    \node[below] at (0,-1.58) {\kind};
+  \end{scope}
+}
+\end{tikzpicture}
